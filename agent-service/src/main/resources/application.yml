@@ -1,0 +1,23 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: agent-service
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+injectguard:
+  llm:
+    provider: ${INJECTGUARD_LLM_PROVIDER:mock}
+    base-url: ${INJECTGUARD_LLM_BASE_URL:https://api.deepseek.com/v1}
+    api-key: ${INJECTGUARD_LLM_KEY:}
+    model: ${INJECTGUARD_LLM_MODEL:deepseek-chat}
+
+logging:
+  level:
+    io.injectguard: INFO

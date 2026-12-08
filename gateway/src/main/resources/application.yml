@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: injectguard-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: agent-api
+              uri: ${AGENT_SERVICE_URI:http://localhost:8081}
+              predicates:
+                - Path=/api/**
+            - id: agent-actuator
+              uri: ${AGENT_SERVICE_URI:http://localhost:8081}
+              predicates:
+                - Path=/actuator/**
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173"
+                allowedMethods: "*"
+                allowedHeaders: "*"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
