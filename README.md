@@ -9,7 +9,7 @@
 [![React](https://img.shields.io/badge/React-19-61dafb?style=flat-square)](https://react.dev/)
 [![Tests](https://img.shields.io/badge/tests-41%20passing-34d399?style=flat-square)](#测试)
 
-CSDN 实战文章：待发布（发布后回填）
+CSDN 实战文章：[Agent 读了封邮件，差点把退款打给骗子：Spring Boot 3 + Spring Cloud + React 做一套间接提示注入防护](https://blog.csdn.net/qwe86314/article/details/172042329)
 
 ![拦截详情](docs/ui-attack.png)
 
